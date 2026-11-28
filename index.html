@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack - Personal Expense Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-wallet"></i>
+            <h2>FinTrack</h2>
+        </div>
+
+        <nav class="navigation">
+            <a href="#" class="nav-link active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#transactionSection" class="nav-link">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                <span>Transactions</span>
+            </a>
+
+            <a href="#overviewSection" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Overview</span>
+            </a>
+
+            <a href="#supportSection" class="nav-link">
+                <i class="fa-solid fa-circle-question"></i>
+                <span>Help & Support</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+
+                <div class="user-info">
+                    <h4>John Doe</h4>
+                    <p>Personal Account</p>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="welcome">
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your financial overview.</p>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="notification-btn" type="button">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+            </div>
+
+        </header>
+
+
+        <div class="dashboard-content">
+
+            <!-- SUMMARY CARDS -->
+            <section class="summary-cards">
+
+                <div class="summary-card balance-card">
+                    <div class="card-top">
+                        <span>Total Balance</span>
+                        <div class="card-icon">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                    </div>
+
+                    <h3 id="totalBalance">₦0.00</h3>
+                    <p class="card-description">Your current available balance</p>
+                </div>
+
+
+                <div class="summary-card">
+                    <div class="card-top">
+                        <span>Total Income</span>
+                        <div class="card-icon income-icon">
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </div>
+                    </div>
+
+                    <h3 id="totalIncome">₦0.00</h3>
+                    <p class="card-description">Your total income</p>
+                </div>
+
+
+                <div class="summary-card">
+                    <div class="card-top">
+                        <span>Total Expenses</span>
+                        <div class="card-icon expense-icon">
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </div>
+                    </div>
+
+                    <h3 id="totalExpenses">₦0.00</h3>
+                    <p class="card-description">Your total expenses</p>
+                </div>
+
+            </section>
+
+
+            <!-- TRANSACTIONS -->
+            <section class="dashboard-grid" id="transactionSection">
+
+                <div class="content-card">
+
+                    <div class="content-card-header">
+                        <div>
+                            <h2>Recent Transactions</h2>
+                            <p>Keep track of your financial activities</p>
+                        </div>
+
+                        <button class="add-transaction-btn" id="addTransaction" type="button">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Transaction
+                        </button>
+                    </div>
+
+                    <!-- SEARCH -->
+                    
+                    <div class="transaction-search">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search transactions..."
+    >
+</div>
+
+<div class="transaction-filters">
+    <select id="typeFilter">
+        <option value="all">All Transactions</option>
+        <option value="income">Income</option>
+        <option value="expense">Expenses</option>
+    </select>
+
+    <select id="categoryFilter">
+        <option value="all">Select category</option>
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Health">Health</option>
+                    <option value="Education">Education</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Business">Business</option>
+                    <option value="Other">Other</option>
+    </select>
+    <div class="date-filter">
+    <label for="dateFilter">Filter by date:</label>
+    <input type="date" id="dateFilter">
+    </div>
+</div>
+
+                    <!-- TRANSACTION LIST -->
+                    <div class="transaction-list" id="transactionList"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- OVERVIEW -->
+            <section class="dashboard-grid" id="overviewSection">
+
+                <div class="content-card">
+
+                    <div class="content-card-header">
+                        <div>
+                            <h2>Financial Overview</h2>
+                            <p>Your financial activity at a glance</p>
+                        </div>
+                    </div>
+
+                    
+<div class="monthly-overview">
+
+    <div class="month-selector">
+        <label for="monthFilter">Select Month:</label>
+        <input type="month" id="monthFilter">
+    </div>
+
+    <div class="monthly-summary">
+
+        <div class="monthly-card">
+            <p>Monthly Income</p>
+            <h3 id="monthlyIncome">₦0</h3>
+        </div>
+
+        <div class="monthly-card">
+            <p>Monthly Expenses</p>
+            <h3 id="monthlyExpenses">₦0</h3>
+        </div>
+
+        <div class="monthly-card">
+            <p>Monthly Balance</p>
+            <h3 id="monthlyBalance">₦0</h3>
+        </div>
+
+    </div>
+
+<div class="expense-breakdown">
+
+    <div class="expense-chart-header">
+        <h3>Expense Breakdown</h3>
+        <p>See where your money is going</p>
+    </div>
+
+    <div class="expense-chart-container">
+        <div id="expenseChart"></div>
+
+        <div id="expenseLegend" class="expense-legend"></div>
+    </div>
+
+</div>
+
+
+</div>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- SUPPORT -->
+            <section class="dashboard-help" id="supportSection">
+
+                <div class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+
+                <div class="help-content">
+                    <h3>Need some help?</h3>
+                    <p>Have questions about managing your finances? We're here to help.</p>
+                </div>
+
+                <a href="mailto:support@example.com" class="support-button">
+                    Get Support
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ADD TRANSACTION MODAL -->
+<div class="modal-overlay" id="transactionOverlay">
+
+    <div class="transaction-modal">
+
+        <div class="modal-header">
+            <div>
+                <h2>Add Transaction</h2>
+                <p>Enter the details of your transaction</p>
+            </div>
+
+            <button class="modal-close" id="closeTransaction" type="button">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+
+        <form id="transactionForm">
+
+            <div class="form-group">
+                <label for="transactionType">Transaction Type</label>
+
+                <select id="transactionType" required>
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label for="transactionTitle">Transaction Title</label>
+
+                <input
+                    type="text"
+                    id="transactionTitle"
+                    placeholder="e.g. Grocery shopping"
+                    required
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label for="transactionAmount">Amount (₦)</label>
+
+                <input
+                    type="number"
+                    id="transactionAmount"
+                    placeholder="Enter amount"
+                    min="1"
+                    required
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label for="transactionCategory">Category</label>
+
+                <select id="transactionCategory" required>
+                    <option value="">Select category</option>
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Health">Health</option>
+                    <option value="Education">Education</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Business">Business</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label for="transactionDate">Date</label>
+
+                <input
+                    type="date"
+                    id="transactionDate"
+                    required
+                >
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-button"
+                    id="cancelTransaction"
+                >
+                    Cancel
+                </button>
+
+                <button type="submit" class="save-button">
+                    Save Transaction
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
